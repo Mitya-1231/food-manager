@@ -1,1 +1,16 @@
-{"pages":["pages/index/index","pages/shopping/shopping","pages/recipes/recipes","pages/foods/foods","pages/statistics/statistics"],"window":{"navigationBarTitleText":"食材管家"}}
+{
+  "pages": ["pages/index/index", "pages/foods/foods", "pages/recipes/recipes", "pages/shopping/shopping", "pages/statistics/statistics"],
+  "window": {"navigationBarTitleText": "食材管家"},
+  "tabBar": {
+    "color": "#78877c",
+    "selectedColor": "#3f8057",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {"pagePath": "pages/index/index", "text": "首页"},
+      {"pagePath": "pages/foods/foods", "text": "食材"},
+      {"pagePath": "pages/recipes/recipes", "text": "菜谱"},
+      {"pagePath": "pages/shopping/shopping", "text": "采购"},
+      {"pagePath": "pages/statistics/statistics", "text": "统计"}
+    ]
+  }
+}

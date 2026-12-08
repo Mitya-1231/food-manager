@@ -1,7 +1,7 @@
 const baseUrl = 'http://127.0.0.1:8000'
 
-// 根据日期判断状态；目前临期范围暂定为 3 天
-function getExpiryStatus(expiryDate) {
+// 根据本机保存的提醒天数判断到期状态
+function getExpiryStatus(expiryDate, reminderDays) {
   if (!expiryDate) return '未设置日期'
 
   const parts = expiryDate.split('-').map(Number)
@@ -12,7 +12,7 @@ function getExpiryStatus(expiryDate) {
 
   if (days < 0) return '已过期'
   if (days === 0) return '今天到期'
-  if (days <= 3) return `${days} 天后到期 · 临期`
+  if (days <= reminderDays) return `${days} 天后到期 · 临期`
   return `${days} 天后到期`
 }
 
@@ -32,6 +32,8 @@ Page({
     editingId: null,
     foods: [],
     urgentFoods: [],
+    reminderOptions: [1, 2, 3, 5, 7, 14, 30],
+    reminderIndex: 2,
     history: [],
     recipes: [],
     newRecipeName: '', recipeIngredientName: '', recipeIngredientQuantity: '', recipeUnitIndex: 0, editingRecipeId: null,
@@ -58,6 +60,9 @@ Page({
   },
 
   onShow() {
+    const savedDays = wx.getStorageSync('reminderDays')
+    const index = this.data.reminderOptions.indexOf(savedDays)
+    this.setData({ reminderIndex: index < 0 ? 2 : index })
     this.loadFoods()
     this.loadHistory()
     this.loadRecipes()
@@ -74,6 +79,19 @@ Page({
 
   openFoods() {
     wx.navigateTo({ url: '/pages/foods/foods' })
+  },
+
+  onReminderChange(event) {
+    const index = Number(event.detail.value)
+    const days = this.data.reminderOptions[index]
+    if (days === undefined) return
+    try {
+      wx.setStorageSync('reminderDays', days)
+      this.setData({ reminderIndex: index })
+      this.loadFoods()
+    } catch (error) {
+      wx.showToast({ title: '保存设置失败', icon: 'none' })
+    }
   },
 
   openStatistics() {
@@ -113,7 +131,7 @@ Page({
         if (res.statusCode === 200) {
           const foods = res.data.map((food) => ({
             ...food,
-            expiryStatus: getExpiryStatus(food.expiry_date)
+            expiryStatus: getExpiryStatus(food.expiry_date, this.data.reminderOptions[this.data.reminderIndex])
           }))
           this.setData({ foods, urgentFoods: foods.filter(item => item.expiryStatus === '今天到期' || item.expiryStatus.includes('临期')) }, () => this.applyFilters())
         } else {

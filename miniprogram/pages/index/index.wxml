@@ -1,14 +1,9 @@
 <view class="title">食材管家</view>
 
-<view class="section">食材管理</view>
-<button bindtap="openFoods">打开食材管理</button>
 <view class="section">临期与今天到期</view>
+<picker range="{{reminderOptions}}" value="{{reminderIndex}}" bindchange="onReminderChange">
+  <view>提前 {{reminderOptions[reminderIndex]}} 天提醒（点击修改）</view>
+</picker>
 <view wx:if="{{urgentFoods.length === 0}}">暂无临期食材</view>
 <view class="food" wx:for="{{urgentFoods}}" wx:key="id">{{item.name}} · {{item.expiryStatus}}</view>
-<view class="section">统计与历史</view>
-<button bindtap="openStatistics">查看统计与历史</button>
-
-<view class="section">菜谱推荐</view>
-<button bindtap="openRecipes">打开菜谱</button>
-<view class="section">采购清单</view>
-<button bindtap="openShopping">打开采购清单</button>
+<view>通过底部导航管理食材、菜谱和采购清单。</view>

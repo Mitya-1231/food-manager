@@ -1,7 +1,7 @@
 const baseUrl = 'http://127.0.0.1:8000'
 
-// 根据日期判断状态；目前临期范围暂定为 3 天
-function getExpiryStatus(expiryDate) {
+// 使用首页设置的提醒天数
+function getExpiryStatus(expiryDate, reminderDays) {
   if (!expiryDate) return '未设置日期'
 
   const parts = expiryDate.split('-').map(Number)
@@ -12,7 +12,7 @@ function getExpiryStatus(expiryDate) {
 
   if (days < 0) return '已过期'
   if (days === 0) return '今天到期'
-  if (days <= 3) return `${days} 天后到期 · 临期`
+  if (days <= reminderDays) return `${days} 天后到期 · 临期`
   return `${days} 天后到期`
 }
 
@@ -57,6 +57,8 @@ Page({
   },
 
   onShow() {
+    const savedDays = wx.getStorageSync('reminderDays')
+    this.reminderDays = [1, 2, 3, 5, 7, 14, 30].includes(savedDays) ? savedDays : 3
     this.loadFoods()
     this.loadHistory()
     this.loadRecipes()
@@ -104,7 +106,7 @@ Page({
         if (res.statusCode === 200) {
           const foods = res.data.map((food) => ({
             ...food,
-            expiryStatus: getExpiryStatus(food.expiry_date)
+            expiryStatus: getExpiryStatus(food.expiry_date, this.reminderDays || 3)
           }))
           this.setData({ foods }, () => this.applyFilters())
         } else {
