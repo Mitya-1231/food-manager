@@ -60,6 +60,7 @@ Page({
   },
 
   onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) this.getTabBar().setData({ selected: 0 })
     const savedDays = wx.getStorageSync('reminderDays')
     const index = this.data.reminderOptions.indexOf(savedDays)
     this.setData({ reminderIndex: index < 0 ? 2 : index })

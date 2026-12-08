@@ -27,6 +27,12 @@ picker {
   border-radius: 14rpx;
 }
 
+input {
+  height: 88rpx;
+  line-height: normal;
+  padding: 0 20rpx;
+}
+
 .categories {
   display: flex;
   flex-wrap: wrap;

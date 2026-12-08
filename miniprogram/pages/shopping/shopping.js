@@ -42,6 +42,7 @@ Page({
     stockInDate: '',
     stockInCategory: '',
     shoppingSubmitting: false,
+    editingShoppingId: null,
     stockInPending: false,
     favoritePending: false,
     stats: { usedCount: 0, discardedCount: 0, reasons: [] },
@@ -55,6 +56,7 @@ Page({
   },
 
   onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) this.getTabBar().setData({ selected: 3 })
     this.loadFoods()
     this.loadHistory()
     this.loadRecipes()
@@ -360,18 +362,30 @@ Page({
     }
     this.setData({ shoppingSubmitting: true })
     wx.request({
-      url: `${baseUrl}/shopping`, method: 'POST', timeout: 5000,
+      url: this.data.editingShoppingId === null ? `${baseUrl}/shopping` : `${baseUrl}/shopping/${this.data.editingShoppingId}`,
+      method: this.data.editingShoppingId === null ? 'POST' : 'PUT', timeout: 5000,
       data: { name, quantity, unit: this.data.units[this.data.shoppingUnitIndex], category: this.data.shoppingCategory },
       success: (res) => {
-        if (res.statusCode === 201) {
-          this.setData({ shoppingName: '', shoppingQuantity: '', shoppingCategory: '' })
+        if (res.statusCode === 201 || res.statusCode === 200) {
+          this.cancelShoppingEdit()
           this.loadShopping()
-          wx.showToast({ title: '已加入清单' })
+          wx.showToast({ title: '保存成功' })
         } else wx.showToast({ title: '添加失败，请检查输入', icon: 'none' })
       },
       fail: () => wx.showToast({ title: '连接失败，请刷新确认', icon: 'none' }),
       complete: () => this.setData({ shoppingSubmitting: false })
     })
+  },
+
+  editShopping(event) {
+    const item = this.data.shopping.find(entry => entry.id === event.currentTarget.dataset.id)
+    if (!item) return
+    this.setData({ editingShoppingId: item.id, shoppingName: item.name, shoppingQuantity: String(item.quantity), shoppingUnitIndex: Math.max(0, this.data.units.indexOf(item.unit)), shoppingCategory: item.category || '' })
+    wx.pageScrollTo({ scrollTop: 0, duration: 200 })
+  },
+
+  cancelShoppingEdit() {
+    this.setData({ editingShoppingId: null, shoppingName: '', shoppingQuantity: '', shoppingCategory: '', shoppingUnitIndex: 0 })
   },
 
   togglePurchased(event) {
@@ -398,7 +412,7 @@ Page({
         wx.request({
           url: `${baseUrl}/shopping/${id}`, method: 'DELETE', timeout: 5000,
           success: (res) => {
-            if (res.statusCode === 200) this.loadShopping()
+            if (res.statusCode === 200) { if (this.data.editingShoppingId === id) this.cancelShoppingEdit(); this.loadShopping() }
             else wx.showToast({ title: '删除失败', icon: 'none' })
           },
           fail: () => wx.showToast({ title: '连接失败，请刷新确认', icon: 'none' })

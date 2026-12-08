@@ -31,13 +31,16 @@
   loading="{{shoppingSubmitting}}"
   disabled="{{shoppingSubmitting}}"
   bindtap="addShopping"
->加入采购清单</button>
+>{{editingShoppingId === null ? '加入采购清单' : '保存修改'}}</button>
+<button wx:if="{{editingShoppingId !== null}}" bindtap="cancelShoppingEdit">取消编辑</button>
 
 <view wx:if="{{shopping.length === 0}}">采购清单为空</view>
 
 <view class="food" wx:for="{{shopping}}" wx:key="id">
   <view>{{item.name}} · {{item.quantity}} {{item.unit}}</view>
   <view>分类：{{item.category || '未设置，入库时选择'}}</view>
+
+  <button size="mini" data-id="{{item.id}}" bindtap="editShopping">编辑</button>
 
   <button wx:if="{{!item.stocked_in}}" disabled="{{stockInPending}}" size="mini" data-id="{{item.id}}" bindtap="stockInShopping">
     已经购买

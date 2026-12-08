@@ -57,6 +57,7 @@ Page({
   },
 
   onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) this.getTabBar().setData({ selected: 1 })
     const savedDays = wx.getStorageSync('reminderDays')
     this.reminderDays = [1, 2, 3, 5, 7, 14, 30].includes(savedDays) ? savedDays : 3
     this.loadFoods()

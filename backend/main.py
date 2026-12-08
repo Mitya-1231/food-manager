@@ -435,6 +435,20 @@ def add_shopping(item: ShoppingItem):
         return {"id": cursor.lastrowid, **item.model_dump()}
 
 
+@app.put('/shopping/{item_id}')
+def edit_shopping(item_id: int, item: ShoppingItem):
+    initialize_shopping()
+    with closing(sqlite3.connect(DB_PATH)) as conn:
+        cursor = conn.execute(
+            'UPDATE shopping_items SET name = ?, quantity = ?, unit = ?, category = ? WHERE id = ? AND stocked_in = 0',
+            (item.name, item.quantity, item.unit, item.category, item_id),
+        )
+        if not cursor.rowcount:
+            raise HTTPException(status_code=404, detail='采购项不存在或已经入库')
+        conn.commit()
+        return {'id': item_id, **item.model_dump()}
+
+
 class PurchasedUpdate(BaseModel):
     purchased: bool
 

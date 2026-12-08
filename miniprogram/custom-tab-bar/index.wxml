@@ -1,0 +1,6 @@
+<view class="tab-bar">
+  <view wx:for="{{tabs}}" wx:key="path" class="tab-item {{selected === index ? 'active' : ''}}" data-path="{{item.path}}" bindtap="switchTab">
+    <image class="tab-icon" src="{{item.icon}}" mode="aspectFit" />
+    <text>{{item.text}}</text>
+  </view>
+</view>
