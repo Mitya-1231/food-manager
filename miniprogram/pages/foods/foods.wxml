@@ -1,0 +1,131 @@
+<view class="section">
+  {{editingId === null ? '添加食材' : '编辑食材'}}
+</view>
+
+<input
+  placeholder="食材名称，例如牛奶"
+  value="{{name}}"
+  maxlength="50"
+  bindinput="onNameInput"
+/>
+
+<view>选择分类</view>
+<view class="categories">
+  <button
+    wx:for="{{categories}}"
+    wx:key="*this"
+    size="mini"
+    class="{{category === item ? 'selected' : ''}}"
+    data-category="{{item}}"
+    bindtap="onCategorySelect"
+  >{{item}}</button>
+</view>
+
+<input
+  type="digit"
+  placeholder="数量，例如 2"
+  value="{{quantity}}"
+  bindinput="onQuantityInput"
+/>
+
+<picker
+  range="{{units}}"
+  value="{{unitIndex}}"
+  bindchange="onUnitChange"
+>
+  <view>单位：{{units[unitIndex]}}（点击选择）</view>
+</picker>
+
+<picker mode="date" value="{{expiryDate}}" bindchange="onExpiryChange">
+  <view>到期日期：{{expiryDate || '未设置（点击选择）'}}</view>
+</picker>
+
+<button wx:if="{{expiryDate}}" size="mini" bindtap="clearExpiry">
+  清除日期
+</button>
+
+<button
+  type="primary"
+  loading="{{submitting}}"
+  disabled="{{submitting}}"
+  bindtap="saveFood"
+>
+  {{editingId === null ? '添加食材' : '保存修改'}}
+</button>
+
+<button wx:if="{{editingId !== null}}" bindtap="resetForm">
+  取消编辑
+</button>
+
+<view class="section">食材列表</view>
+<input
+  placeholder="搜索食材名称"
+  value="{{searchText}}"
+  bindinput="onSearchInput"
+/>
+
+<view>按分类筛选</view>
+<view class="categories">
+  <button
+    size="mini"
+    class="{{filterCategory === '全部' ? 'selected' : ''}}"
+    data-category="全部"
+    bindtap="onFilterCategory"
+  >全部</button>
+
+  <button
+    wx:for="{{categories}}"
+    wx:key="*this"
+    size="mini"
+    class="{{filterCategory === item ? 'selected' : ''}}"
+    data-category="{{item}}"
+    bindtap="onFilterCategory"
+  >{{item}}</button>
+</view>
+
+<view>按到期状态筛选</view>
+<view class="categories">
+  <button
+    wx:for="{{statusOptions}}"
+    wx:key="*this"
+    size="mini"
+    class="{{filterStatus === item ? 'selected' : ''}}"
+    data-status="{{item}}"
+    bindtap="onFilterStatus"
+  >{{item}}</button>
+</view>
+<view wx:if="{{filteredFoods.length === 0}}">
+  没有找到符合条件的食材
+</view>
+
+<view class="food" wx:for="{{filteredFoods}}" wx:key="id">
+  <view>{{item.name}} · {{item.category}}</view>
+  <view>剩余：{{item.quantity}} {{item.unit}}</view>
+  <view>到期状态：{{item.expiryStatus}}</view>
+
+  <button size="mini" data-id="{{item.id}}" bindtap="editFood">
+    编辑
+  </button>
+
+  <button size="mini" data-id="{{item.id}}" bindtap="deleteFood">
+    删除
+  </button>
+
+  <button
+    size="mini"
+    data-id="{{item.id}}"
+    data-action="使用"
+    disabled="{{changingStock}}"
+    bindtap="changeStock"
+  >使用</button>
+
+  <button
+    size="mini"
+    data-id="{{item.id}}"
+    data-action="丢弃"
+    disabled="{{changingStock}}"
+    bindtap="changeStock"
+  >丢弃</button>
+</view>
+
+<button bindtap="loadFoods">刷新列表</button>

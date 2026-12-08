@@ -1,0 +1,54 @@
+<view class="section">菜谱推荐</view>
+
+<view class="food" id="recipe-form">
+  <view>{{editingRecipeId === null ? '手动添加菜谱' : '编辑自定义菜谱'}}</view>
+  <input placeholder="菜名" maxlength="50" value="{{newRecipeName}}" data-field="newRecipeName" bindinput="recipeField" />
+  <input placeholder="主要食材名称" maxlength="50" value="{{recipeIngredientName}}" data-field="recipeIngredientName" bindinput="recipeField" />
+  <input type="digit" placeholder="食材数量" value="{{recipeIngredientQuantity}}" data-field="recipeIngredientQuantity" bindinput="recipeField" />
+  <picker range="{{units}}" value="{{recipeUnitIndex}}" bindchange="recipeUnitChange"><view>食材单位：{{units[recipeUnitIndex]}}（点击选择）</view></picker>
+  <button size="mini" bindtap="addRecipeIngredient">添加这项食材</button>
+  <view wx:for="{{recipeIngredients}}" wx:key="index">{{item.name}} {{item.quantity}} {{item.unit}} <button size="mini" data-index="{{index}}" bindtap="removeRecipeIngredient">移除</button></view>
+  <input placeholder="基础调味品，用逗号分隔" value="{{recipeSeasonings}}" data-field="recipeSeasonings" bindinput="recipeField" />
+  <textarea placeholder="制作步骤，每行一条" value="{{recipeSteps}}" data-field="recipeSteps" bindinput="recipeField" />
+  <button loading="{{recipeSaving}}" disabled="{{recipeSaving}}" bindtap="saveRecipe">保存菜谱</button>
+  <button wx:if="{{editingRecipeId !== null}}" bindtap="cancelRecipeEdit">取消编辑</button>
+</view>
+
+<view wx:if="{{recipes.length === 0}}">
+  暂无菜谱，或后端尚未连接
+</view>
+
+<view class="food" wx:for="{{recipes}}" wx:key="id" wx:for-item="recipe">
+  <view>{{recipe.name}}</view>
+  <button size="mini" data-id="{{recipe.id}}" bindtap="editRecipe">编辑</button>
+  <button size="mini" data-id="{{recipe.id}}" bindtap="deleteRecipe">删除</button>
+  <view>{{recipe.ready ? '主要食材齐全' : '部分主要食材不足'}}</view>
+
+  <button
+    size="mini"
+    data-id="{{recipe.id}}"
+    bindtap="toggleFavorite"
+  >{{recipe.favorite ? '取消喜欢' : '喜欢这道菜'}}</button>
+
+  <view>主要食材：</view>
+  <view
+    wx:for="{{recipe.ingredients}}"
+    wx:key="name"
+    wx:for-item="ingredient"
+  >
+    {{ingredient.name}}：需要 {{ingredient.quantity}} {{ingredient.unit}}，
+    库存 {{ingredient.available}} {{ingredient.unit}}
+    （{{ingredient.enough ? '够用' : '不足'}}）
+  </view>
+
+  <view>默认调味品：{{recipe.seasonings.join('、')}}</view>
+  <view>制作步骤：</view>
+  <view
+    wx:for="{{recipe.steps}}"
+    wx:key="index"
+    wx:for-item="step"
+    wx:for-index="stepIndex"
+  >{{stepIndex + 1}}. {{step}}</view>
+</view>
+
+<button bindtap="loadRecipes">刷新菜谱</button>

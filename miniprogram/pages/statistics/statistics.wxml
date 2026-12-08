@@ -1,0 +1,30 @@
+<view class="section">统计概览</view>
+
+<view class="food">
+  <view>使用记录：{{stats.usedCount}} 次</view>
+  <view>丢弃记录：{{stats.discardedCount}} 次</view>
+</view>
+
+<view>丢弃原因统计</view>
+
+<view wx:if="{{stats.reasons.length === 0}}">
+  暂无丢弃记录
+</view>
+
+<view class="food" wx:for="{{stats.reasons}}" wx:key="name">
+  {{item.name}}：{{item.count}} 次
+</view>
+<view class="section">使用与丢弃记录</view>
+
+<view wx:if="{{history.length === 0}}">
+  暂无记录
+</view>
+
+<view class="food" wx:for="{{history}}" wx:key="id">
+  <view>{{item.food_name}} · {{item.action}}</view>
+  <view>数量：{{item.quantity}} {{item.unit}}</view>
+  <view wx:if="{{item.reason}}">原因：{{item.reason}}</view>
+  <view>记录时间（UTC）：{{item.created_at}}</view>
+</view>
+
+<button bindtap="loadHistory">刷新记录</button>

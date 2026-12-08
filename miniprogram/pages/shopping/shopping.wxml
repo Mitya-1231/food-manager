@@ -1,0 +1,65 @@
+<view class="section">采购清单</view>
+
+<input
+  placeholder="要购买的食材"
+  value="{{shoppingName}}"
+  maxlength="50"
+  bindinput="onShoppingNameInput"
+/>
+
+<input
+  type="digit"
+  placeholder="购买数量"
+  value="{{shoppingQuantity}}"
+  bindinput="onShoppingQuantityInput"
+/>
+
+<picker
+  range="{{units}}"
+  value="{{shoppingUnitIndex}}"
+  bindchange="onShoppingUnitChange"
+>
+  <view>单位：{{units[shoppingUnitIndex]}}（点击选择）</view>
+</picker>
+
+<view>选择采购食材分类</view>
+<view class="categories">
+  <button wx:for="{{categories}}" wx:key="*this" size="mini" class="{{shoppingCategory === item ? 'selected' : ''}}" data-category="{{item}}" bindtap="onShoppingCategory">{{item}}</button>
+</view>
+
+<button
+  loading="{{shoppingSubmitting}}"
+  disabled="{{shoppingSubmitting}}"
+  bindtap="addShopping"
+>加入采购清单</button>
+
+<view wx:if="{{shopping.length === 0}}">采购清单为空</view>
+
+<view class="food" wx:for="{{shopping}}" wx:key="id">
+  <view>{{item.name}} · {{item.quantity}} {{item.unit}}</view>
+  <view>分类：{{item.category || '未设置，入库时选择'}}</view>
+
+  <button wx:if="{{!item.stocked_in}}" disabled="{{stockInPending}}" size="mini" data-id="{{item.id}}" bindtap="stockInShopping">
+    已经购买
+  </button>
+
+  <button size="mini" data-id="{{item.id}}" bindtap="deleteShopping">
+    删除
+  </button>
+</view>
+
+<button bindtap="loadShopping">刷新采购清单</button>
+
+<view wx:if="{{stockInId !== null}}" style="position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:30rpx;">
+<view class="food" style="width:100%;padding:30rpx;box-sizing:border-box;">
+  <view>入库确认：选择到期日期，或直接跳过</view>
+  <view wx:if="{{!stockInCategory}}">旧采购项请选择分类</view>
+  <view wx:if="{{!stockInCategory}}" class="categories">
+    <button wx:for="{{categories}}" wx:key="*this" size="mini" data-category="{{item}}" bindtap="chooseStockInCategory">{{item}}</button>
+  </view>
+  <view>分类：{{stockInCategory || '未选择'}}</view>
+  <picker mode="date" value="{{stockInDate}}" bindchange="onStockInDate"><view>到期日期：{{stockInDate || '点击选择，或留空跳过'}}</view></picker>
+  <button disabled="{{stockInPending}}" bindtap="confirmStockIn">{{stockInDate ? '确认日期并入库' : '跳过日期并入库'}}</button>
+  <button disabled="{{stockInPending}}" bindtap="cancelStockIn">取消</button>
+</view>
+</view>

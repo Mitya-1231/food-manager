@@ -1,0 +1,65 @@
+page {
+  background-color: #f4f7f3;
+  color: #25352b;
+  font-size: 28rpx;
+}
+
+.title {
+  margin: 24rpx 0 32rpx;
+  font-size: 44rpx;
+  font-weight: bold;
+}
+
+.section {
+  margin: 36rpx 0 20rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+input,
+picker {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 18rpx 0;
+  padding: 20rpx;
+  background-color: #ffffff;
+  border: 1rpx solid #dce8dd;
+  border-radius: 14rpx;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin: 18rpx 0;
+}
+
+.categories button {
+  margin: 0;
+  color: #42604a;
+  background-color: #e8f1e8;
+  border-radius: 30rpx;
+}
+
+.categories button::after {
+  border: none;
+}
+
+.categories .selected {
+  color: #ffffff;
+  background-color: #3f8057;
+}
+
+button[type="primary"] {
+  margin-top: 28rpx;
+  color: #ffffff;
+  background-color: #3f8057;
+  border-radius: 14rpx;
+}
+
+.food {
+  margin: 14rpx 0;
+  padding: 24rpx;
+  background-color: #ffffff;
+  border-radius: 14rpx;
+}
