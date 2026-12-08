@@ -1,0 +1,3 @@
+@import "../recipes/recipes.wxss";
+.detail-section { margin-top: 28rpx; font-weight: bold; }
+.detail-line { padding: 14rpx 0; line-height: 1.6; }

@@ -30,6 +30,7 @@ Page({
     unitIndex: 0,
     expiryDate: '',
     editingId: null,
+    showFoodForm: false,
     foods: [],
     history: [],
     recipes: [],
@@ -528,6 +529,12 @@ Page({
     })
   },
 
+  openFoodForm() {
+    this.resetForm()
+    this.setData({ showFoodForm: true })
+    wx.pageScrollTo({ scrollTop: 0, duration: 200 })
+  },
+
   resetForm() {
     this.setData({
       name: '',
@@ -535,7 +542,8 @@ Page({
       quantity: '',
       unitIndex: 0,
       expiryDate: '',
-      editingId: null
+      editingId: null,
+      showFoodForm: false
     })
   },
 
@@ -598,6 +606,7 @@ Page({
 
     this.setData({
       editingId: food.id,
+      showFoodForm: true,
       name: food.name,
       category: food.category,
       quantity: String(food.quantity),

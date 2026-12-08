@@ -1,1 +1,16 @@
 @import "../index/index.wxss";
+.recipe-header { display: flex; justify-content: space-between; align-items: center; gap: 16rpx; margin: 16rpx 0 28rpx; }
+.recipe-title { font-size: 42rpx; font-weight: 700; color: #25392c; }
+.recipe-subtitle { margin-top: 8rpx; color: #77877b; font-size: 24rpx; }
+.add-recipe { margin: 0; color: #fff; background: #3f8057; border-radius: 40rpx; flex-shrink: 0; }
+.recipe-row { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.recipe-name { font-size: 32rpx; font-weight: 700; }
+.recipe-status { border-radius: 20rpx; padding: 6rpx 14rpx; font-size: 24rpx; }
+.ready { color: #477754; background: #edf5e9; }
+.missing { color: #9b5a22; background: #fff1dd; }
+.recipe-card button { margin: 8rpx 8rpx 8rpx 0; }
+textarea { box-sizing: border-box; width: 100%; min-height: 150rpx; padding: 20rpx; margin: 18rpx 0; border: 1rpx solid #dce8dd; border-radius: 14rpx; background: #fff; }
+.favorite-hit { width: 76rpx; height: 76rpx; display: flex; align-items: center; justify-content: center; }
+.favorite-icon { width: 46rpx; height: 46rpx; filter: brightness(0) opacity(.32); }
+.favorite-icon.favorite-on { filter: brightness(0) saturate(100%) invert(72%) sepia(83%) saturate(853%) hue-rotate(359deg) brightness(102%); }
+.detail-link { margin-top: 20rpx; padding: 18rpx 0 4rpx; color: #477754; border-top: 1rpx solid #edf1ed; display: flex; justify-content: space-between; }

@@ -1,0 +1,13 @@
+<view wx:if="{{detail}}" class="food">
+  <view class="recipe-row"><text class="recipe-name">{{detail.name}}</text><view class="favorite-hit" data-id="{{detail.id}}" bindtap="toggleFavorite"><image src="/assets/tab-icons/Star.png" class="favorite-icon {{detail.favorite ? 'favorite-on' : ''}}" mode="aspectFit" /></view></view>
+  <view class="recipe-status {{detail.ready ? 'ready' : 'missing'}}">{{detail.ready ? '食材齐全' : '食材不足'}}</view>
+  <view class="detail-section">主要食材</view>
+  <view class="detail-line" wx:for="{{detail.ingredients}}" wx:key="index" wx:for-item="ingredient">
+    <view>{{ingredient.name}}：需要 {{ingredient.quantity}} {{ingredient.unit}}，库存 {{ingredient.available}} {{ingredient.unit}}（{{ingredient.enough ? '够用' : '不足'}}）</view>
+    <button wx:if="{{!ingredient.enough}}" size="mini" disabled="{{addingMissing}}" data-recipe-id="{{detail.id}}" data-name="{{ingredient.name}}" data-unit="{{ingredient.unit}}" bindtap="addMissingIngredient">加入采购清单</button>
+  </view>
+  <view class="detail-section">默认调味品</view><view class="detail-line">{{detail.seasonings.join('、') || '未填写'}}</view>
+  <view class="detail-section">制作步骤</view>
+  <view class="detail-line" wx:for="{{detail.steps}}" wx:key="index" wx:for-item="step" wx:for-index="stepIndex">{{stepIndex + 1}}. {{step}}</view>
+</view>
+<view wx:else>正在加载菜谱，或菜谱不存在；请检查后端并返回重试。</view>

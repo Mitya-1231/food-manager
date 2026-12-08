@@ -33,7 +33,8 @@ Page({
     foods: [],
     history: [],
     recipes: [],
-    newRecipeName: '', recipeIngredientName: '', recipeIngredientQuantity: '', recipeUnitIndex: 0, editingRecipeId: null,
+    addingMissing: false,
+    newRecipeName: '', recipeIngredientName: '', recipeIngredientQuantity: '', recipeUnitIndex: 0, editingRecipeId: null, showRecipeForm: false,
     recipeIngredients: [], recipeSeasonings: '', recipeSteps: '', recipeSaving: false,
     shopping: [],
     shoppingName: '',
@@ -323,12 +324,13 @@ Page({
     })
   },
 
-  cancelRecipeEdit() { this.setData({editingRecipeId: null, newRecipeName: '', recipeIngredients: [], recipeIngredientName: '', recipeIngredientQuantity: '', recipeSeasonings: '', recipeSteps: ''}) },
+  openRecipeForm() { this.cancelRecipeEdit(); this.setData({showRecipeForm: true}); wx.pageScrollTo({scrollTop: 0, duration: 200}) },
+  cancelRecipeEdit() { this.setData({showRecipeForm: false, editingRecipeId: null, newRecipeName: '', recipeIngredients: [], recipeIngredientName: '', recipeIngredientQuantity: '', recipeSeasonings: '', recipeSteps: ''}) },
   editRecipe(e) {
     const recipe = this.data.recipes.find(item => item.id === e.currentTarget.dataset.id)
     if (!recipe) return
-    this.setData({editingRecipeId: recipe.id, newRecipeName: recipe.name, recipeIngredients: recipe.required.map(item => ({...item})), recipeSeasonings: recipe.seasonings.join('，'), recipeSteps: recipe.steps.join('\n'), recipeIngredientName: '', recipeIngredientQuantity: ''})
-    wx.pageScrollTo({selector: '#recipe-form', duration: 200})
+    this.setData({showRecipeForm: true, editingRecipeId: recipe.id, newRecipeName: recipe.name, recipeIngredients: recipe.required.map(item => ({...item})), recipeSeasonings: recipe.seasonings.join('，'), recipeSteps: recipe.steps.join('\n'), recipeIngredientName: '', recipeIngredientQuantity: ''})
+    wx.pageScrollTo({scrollTop: 0, duration: 200})
   },
   deleteRecipe(e) {
     const id = e.currentTarget.dataset.id
@@ -339,6 +341,53 @@ Page({
         else wx.showToast({title: '删除失败', icon: 'none'})
       }, fail: () => wx.showToast({title: '连接失败，请刷新确认', icon: 'none'})})
     }})
+  },
+
+  addMissingIngredient(event) {
+    if (this.data.addingMissing) return
+    const recipeId = event.currentTarget.dataset.recipeId
+    const ingredientName = event.currentTarget.dataset.name
+    const unit = event.currentTarget.dataset.unit
+    this.setData({ addingMissing: true })
+    const done = () => this.setData({ addingMissing: false })
+    wx.request({ url: `${baseUrl}/recipes`, timeout: 5000,
+      success: res => {
+        if (res.statusCode !== 200) { wx.showToast({title: '无法更新库存信息', icon: 'none'}); done(); return }
+        const recipe = res.data.find(item => item.id === recipeId)
+        const ingredient = recipe && recipe.ingredients.find(item => item.name === ingredientName && item.unit === unit)
+        if (!ingredient) { wx.showToast({title: '材料已变化，请刷新', icon: 'none'}); this.loadRecipes(); done(); return }
+        const missing = Number((ingredient.quantity - ingredient.available).toFixed(6))
+        if (missing <= 0) { wx.showToast({title: '库存已足够', icon: 'none'}); this.loadRecipes(); done(); return }
+        const selectCategory = (category) => {
+            wx.request({ url: `${baseUrl}/shopping`, timeout: 5000,
+              success: list => {
+                if (list.statusCode !== 200) { wx.showToast({title: '无法检查采购清单', icon: 'none'}); done(); return }
+                const exists = list.data.some(item => item.name === ingredientName && item.unit === unit)
+                wx.showModal({ title: '加入采购清单', content: `${ingredientName} 缺少 ${missing} ${unit}，分类：${category}${exists ? '\n清单中已有同名材料，仍要添加吗？' : ''}`,
+                  success: confirm => {
+                    if (!confirm.confirm) { done(); return }
+                    wx.request({ url: `${baseUrl}/shopping`, method: 'POST', timeout: 5000, data: {name: ingredientName, quantity: missing, unit, category},
+                      success: result => wx.showToast({title: result.statusCode === 201 ? '已加入清单' : '添加失败', icon: result.statusCode === 201 ? 'success' : 'none'}),
+                      fail: () => wx.showToast({title: '连接失败，请到清单确认', icon: 'none'}), complete: done })
+                  }, fail: done
+                })
+              }, fail: () => { wx.showToast({title: '连接失败', icon: 'none'}); done() }
+            })
+        }
+        wx.showActionSheet({ itemList: ['蔬菜', '水果', '肉禽', '水产', '蛋奶', '更多分类'],
+          success: choice => {
+            if (choice.tapIndex < 5) { selectCategory(this.data.categories[choice.tapIndex]); return }
+            wx.showActionSheet({ itemList: ['主食', '调味品', '零食饮品', '其他'],
+              success: more => selectCategory(this.data.categories[more.tapIndex + 5]),
+              fail: done })
+          }, fail: done
+        })
+      }, fail: () => { wx.showToast({title: '连接失败', icon: 'none'}); done() }
+    })
+  },
+
+  openRecipeDetail(event) {
+    wx.navigateTo({ url: `/pages/recipe-detail/recipe-detail?id=${event.currentTarget.dataset.id}` })
   },
 
   loadRecipes() {

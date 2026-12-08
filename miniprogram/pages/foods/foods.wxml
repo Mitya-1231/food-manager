@@ -1,3 +1,9 @@
+<view class="foods-header">
+  <view><view class="foods-title">我的食材</view><view class="foods-subtitle">查看库存，优先使用临期食材</view></view>
+  <button size="mini" class="add-food" bindtap="openFoodForm">＋ 添加食材</button>
+</view>
+
+<view wx:if="{{showFoodForm}}" class="form-card">
 <view class="section">
   {{editingId === null ? '添加食材' : '编辑食材'}}
 </view>
@@ -53,9 +59,10 @@
   {{editingId === null ? '添加食材' : '保存修改'}}
 </button>
 
-<button wx:if="{{editingId !== null}}" bindtap="resetForm">
-  取消编辑
+<button bindtap="resetForm">
+  取消
 </button>
+</view>
 
 <view class="section">食材列表</view>
 <input
@@ -98,10 +105,9 @@
   没有找到符合条件的食材
 </view>
 
-<view class="food" wx:for="{{filteredFoods}}" wx:key="id">
-  <view>{{item.name}} · {{item.category}}</view>
-  <view>剩余：{{item.quantity}} {{item.unit}}</view>
-  <view>到期状态：{{item.expiryStatus}}</view>
+<view class="food food-card" wx:for="{{filteredFoods}}" wx:key="id">
+  <view class="food-row"><text class="food-name">{{item.name}}</text><text class="food-status">{{item.expiryStatus}}</text></view>
+  <view class="food-meta">{{item.category}} · 剩余 {{item.quantity}} {{item.unit}}</view>
 
   <button size="mini" data-id="{{item.id}}" bindtap="editFood">
     编辑

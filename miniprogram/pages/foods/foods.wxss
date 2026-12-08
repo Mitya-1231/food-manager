@@ -1,1 +1,12 @@
 @import "../index/index.wxss";
+
+.foods-header { display: flex; justify-content: space-between; align-items: center; gap: 16rpx; margin: 16rpx 0 28rpx; }
+.foods-title { font-size: 42rpx; font-weight: 700; color: #25392c; }
+.foods-subtitle { margin-top: 8rpx; color: #77877b; font-size: 24rpx; }
+.add-food { margin: 0; color: #fff; background: #3f8057; border-radius: 40rpx; flex-shrink: 0; }
+.form-card { background: #fff; padding: 8rpx 24rpx 24rpx; border-radius: 20rpx; }
+.food-row { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.food-name { font-weight: 700; font-size: 32rpx; }
+.food-status { color: #477754; background: #edf5e9; border-radius: 20rpx; padding: 6rpx 14rpx; font-size: 24rpx; }
+.food-meta { color: #718078; margin: 12rpx 0; font-size: 26rpx; }
+.food-card button { margin: 8rpx 8rpx 0 0; }
