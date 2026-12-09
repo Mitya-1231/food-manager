@@ -1,0 +1,7 @@
+page { background: #f4f7f3; color: #25392c; }
+.urgent-heading { font-size: 42rpx; font-weight: 700; margin: 24rpx 0 12rpx; }
+.urgent-intro, .urgent-meta { color: #78877c; font-size: 25rpx; }
+.urgent-empty { text-align: center; color: #78877c; padding: 60rpx 0; }
+.urgent-item { display: flex; justify-content: space-between; align-items: center; gap: 16rpx; background: #fff; border-radius: 18rpx; padding: 24rpx; margin: 18rpx 0; }
+.urgent-name { font-weight: 700; margin-bottom: 8rpx; }
+.urgent-tag { color: #a5662b; background: #fff4e4; border-radius: 20rpx; padding: 8rpx 14rpx; font-size: 24rpx; }

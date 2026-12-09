@@ -69,3 +69,32 @@ button[type="primary"] {
   background-color: #ffffff;
   border-radius: 14rpx;
 }
+
+.home-hero { padding: 24rpx 4rpx 32rpx; }
+.home-kicker { font-size: 24rpx; color: #66826e; letter-spacing: 3rpx; }
+.home-heading { margin-top: 12rpx; font-size: 52rpx; font-weight: 700; color: #203a28; }
+.home-subtitle { margin-top: 10rpx; font-size: 26rpx; color: #718477; }
+.home-summary { display: flex; background: #fff; border-radius: 22rpx; padding: 26rpx 8rpx; }
+.home-metric { flex: 1; text-align: center; border-right: 1rpx solid #e8eee9; }
+.home-metric:last-child { border-right: 0; }
+.metric-number { font-size: 40rpx; font-weight: 700; color: #326b46; }
+.metric-warm { color: #bd792f; }
+.metric-label { margin-top: 8rpx; font-size: 23rpx; color: #78877c; }
+.home-card { margin-top: 24rpx; padding: 26rpx; background: #fff; border-radius: 22rpx; }
+.home-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 12rpx; }
+.home-card-title { font-size: 32rpx; font-weight: 700; color: #25392c; }
+.home-card-subtitle, .action-caption { margin-top: 8rpx; font-size: 23rpx; color: #849188; }
+.home-link { color: #4b805c; font-size: 25rpx; white-space: nowrap; }
+.home-all-foods { margin-top: 12rpx; padding: 18rpx 0; text-align: center; color: #4b805c; font-size: 25rpx; }
+.home-empty { padding: 38rpx 0; text-align: center; color: #87958a; font-size: 25rpx; }
+.urgent-row { display: flex; justify-content: space-between; align-items: center; gap: 12rpx; padding: 22rpx 0; border-bottom: 1rpx solid #edf1ed; }
+.urgent-name { font-weight: 600; }
+.urgent-meta { margin-top: 6rpx; font-size: 23rpx; color: #87958a; }
+.urgent-status { color: #a5662b; background: #fff4e4; border-radius: 20rpx; padding: 7rpx 14rpx; font-size: 23rpx; white-space: nowrap; }
+.reminder-setting { display: flex; justify-content: space-between; color: #718477; font-size: 24rpx; }
+.reminder-setting text { color: #4b805c; }
+.home-card picker { margin-bottom: 0; background: #f5f8f4; }
+.reminder-note { margin-top: 12rpx; color: #8b988e; font-size: 22rpx; line-height: 1.6; }
+.home-actions { display: flex; gap: 14rpx; margin-top: 22rpx; }
+.home-action { flex: 1; min-width: 0; padding: 20rpx 12rpx; background: #f2f7f1; border-radius: 16rpx; }
+.action-title { font-size: 25rpx; font-weight: 600; color: #3c704b; }

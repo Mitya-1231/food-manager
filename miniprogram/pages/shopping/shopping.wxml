@@ -1,5 +1,7 @@
-<view class="section">采购清单</view>
+<view class="page-heading"><view><view class="page-title">采购清单</view><view class="page-subtitle">把需要的食材记下来</view></view><button class="add-button" size="mini" bindtap="openShoppingForm">＋ 添加</button></view>
 
+<view wx:if="{{showShoppingForm}}" class="form-card">
+<view class="section">{{editingShoppingId === null ? '添加采购项' : '编辑采购项'}}</view>
 <input
   placeholder="要购买的食材"
   value="{{shoppingName}}"
@@ -32,13 +34,15 @@
   disabled="{{shoppingSubmitting}}"
   bindtap="addShopping"
 >{{editingShoppingId === null ? '加入采购清单' : '保存修改'}}</button>
-<button wx:if="{{editingShoppingId !== null}}" bindtap="cancelShoppingEdit">取消编辑</button>
+<button bindtap="cancelShoppingEdit">取消</button>
+</view>
 
-<view wx:if="{{shopping.length === 0}}">采购清单为空</view>
+<view class="section">待入库 · {{shopping.length}} 项</view>
+<view wx:if="{{shopping.length === 0}}" class="empty-card">采购清单为空，需要的食材可以先记在这里。</view>
 
 <view class="food" wx:for="{{shopping}}" wx:key="id">
-  <view>{{item.name}} · {{item.quantity}} {{item.unit}}</view>
-  <view>分类：{{item.category || '未设置，入库时选择'}}</view>
+  <view class="shopping-name">{{item.name}} <text class="shopping-quantity">{{item.quantity}} {{item.unit}}</text></view>
+  <view class="shopping-meta">{{item.category || '未设置，入库时选择'}}</view>
 
   <button size="mini" data-id="{{item.id}}" bindtap="editShopping">编辑</button>
 

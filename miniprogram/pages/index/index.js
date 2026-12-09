@@ -32,10 +32,15 @@ Page({
     editingId: null,
     foods: [],
     urgentFoods: [],
+    urgentPreview: [],
+    foodOverviewLoaded: false,
+    shoppingOverviewLoaded: false,
     reminderOptions: [1, 2, 3, 5, 7, 14, 30],
     reminderIndex: 2,
     history: [],
     recipes: [],
+    homeRecommendations: [],
+    recipeOverviewLoaded: false,
     newRecipeName: '', recipeIngredientName: '', recipeIngredientQuantity: '', recipeUnitIndex: 0, editingRecipeId: null,
     recipeIngredients: [], recipeSeasonings: '', recipeSteps: '', recipeSaving: false,
     shopping: [],
@@ -71,15 +76,19 @@ Page({
   },
 
   openShopping() {
-    wx.navigateTo({ url: '/pages/shopping/shopping' })
+    wx.switchTab({ url: '/pages/shopping/shopping' })
   },
 
   openRecipes() {
-    wx.navigateTo({ url: '/pages/recipes/recipes' })
+    wx.switchTab({ url: '/pages/recipes/recipes' })
   },
 
   openFoods() {
-    wx.navigateTo({ url: '/pages/foods/foods' })
+    wx.switchTab({ url: '/pages/foods/foods' })
+  },
+
+  openUrgent() {
+    wx.navigateTo({ url: '/pages/urgent/urgent' })
   },
 
   onReminderChange(event) {
@@ -134,13 +143,14 @@ Page({
             ...food,
             expiryStatus: getExpiryStatus(food.expiry_date, this.data.reminderOptions[this.data.reminderIndex])
           }))
-          this.setData({ foods, urgentFoods: foods.filter(item => item.expiryStatus === '今天到期' || item.expiryStatus.includes('临期')) }, () => this.applyFilters())
+          const urgentFoods = foods.filter(item => item.expiryStatus === '今天到期' || item.expiryStatus.includes('临期')).sort((a, b) => a.expiry_date.localeCompare(b.expiry_date))
+          this.setData({ foods, urgentFoods, urgentPreview: urgentFoods.slice(0, 4), foodOverviewLoaded: true }, () => this.applyFilters())
         } else {
-          wx.showToast({ title: '获取列表失败', icon: 'none' })
+          this.setData({ foodOverviewLoaded: false }); wx.showToast({ title: '获取列表失败', icon: 'none' })
         }
       },
       fail: () => {
-        wx.showToast({ title: '无法连接后端', icon: 'none' })
+        this.setData({ foodOverviewLoaded: false }); wx.showToast({ title: '无法连接后端', icon: 'none' })
       }
     })
   },
@@ -372,14 +382,31 @@ Page({
     }})
   },
 
+  changeHomeRecommendations() {
+    const all = this.data.recipes.slice()
+    const current = this.data.homeRecommendations.map(item => item.id)
+    for (let i = all.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[all[i], all[j]] = [all[j], all[i]]
+    }
+    if (all.length > 2 && current.length) {
+      all.sort((a, b) => Number(current.includes(a.id)) - Number(current.includes(b.id)))
+    }
+    this.setData({ homeRecommendations: all.slice(0, 2) })
+  },
+
+  openHomeRecipe(event) {
+    wx.navigateTo({ url: `/pages/recipe-detail/recipe-detail?id=${event.currentTarget.dataset.id}` })
+  },
+
   loadRecipes() {
     wx.request({
       url: `${baseUrl}/recipes`, method: 'GET', timeout: 5000,
       success: (res) => {
-        if (res.statusCode === 200) this.setData({ recipes: res.data })
-        else wx.showToast({ title: '获取菜谱失败', icon: 'none' })
+        if (res.statusCode === 200 && Array.isArray(res.data)) this.setData({ recipes: res.data, recipeOverviewLoaded: true }, () => this.changeHomeRecommendations())
+        else { this.setData({ recipeOverviewLoaded: false }); wx.showToast({ title: '获取菜谱失败', icon: 'none' }) }
       },
-      fail: () => wx.showToast({ title: '无法连接后端', icon: 'none' })
+      fail: () => { this.setData({ recipeOverviewLoaded: false }); wx.showToast({ title: '无法连接后端', icon: 'none' }) }
     })
   },
 
@@ -423,10 +450,10 @@ Page({
     wx.request({
       url: `${baseUrl}/shopping`, method: 'GET', timeout: 5000,
       success: (res) => {
-        if (res.statusCode === 200) this.setData({ shopping: res.data })
-        else wx.showToast({ title: '获取采购清单失败', icon: 'none' })
+        if (res.statusCode === 200) this.setData({ shopping: res.data, shoppingOverviewLoaded: true })
+        else { this.setData({ shoppingOverviewLoaded: false }); wx.showToast({ title: '获取采购清单失败', icon: 'none' }) }
       },
-      fail: () => wx.showToast({ title: '无法连接后端', icon: 'none' })
+      fail: () => { this.setData({ shoppingOverviewLoaded: false }); wx.showToast({ title: '无法连接后端', icon: 'none' }) }
     })
   },
 

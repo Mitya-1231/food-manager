@@ -1,1 +1,10 @@
 @import "../index/index.wxss";
+.stats-title { margin-top:16rpx; font-size:42rpx; font-weight:700; color:#25392c; }
+.stats-subtitle { margin-top:8rpx; font-size:24rpx; color:#78877c; }
+.stats-summary { display:flex; padding:30rpx 12rpx; }
+.stats-metric { flex:1; text-align:center; color:#78877c; font-size:24rpx; }
+.stats-metric + .stats-metric { border-left:1rpx solid #e8eee9; }
+.stats-number { font-size:44rpx; font-weight:700; color:#3f8057; margin-bottom:8rpx; }
+.stats-waste { color:#bd792f; }
+.history-heading { font-size:30rpx; font-weight:700; margin-bottom:10rpx; }
+.history-action { margin-left:10rpx; color:#3f8057; font-size:24rpx; }

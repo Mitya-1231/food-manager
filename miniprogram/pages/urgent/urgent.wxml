@@ -1,0 +1,7 @@
+<view class="urgent-heading">临期与今天到期</view>
+<view class="urgent-intro">按到期时间由近到远排列，不包含已过期食材。</view>
+<view wx:if="{{loading}}" class="urgent-empty">正在加载…</view>
+<view wx:elif="{{error}}" class="urgent-empty">加载失败，请检查后端连接。</view>
+<view wx:elif="{{items.length === 0}}" class="urgent-empty">暂无临期食材。</view>
+<view wx:for="{{items}}" wx:key="id" class="urgent-item"><view><view class="urgent-name">{{item.name}}</view><view class="urgent-meta">{{item.category}} · 剩余 {{item.quantity}} {{item.unit}}</view></view><view class="urgent-tag">{{item.expiryStatus}}</view></view>
+<button bindtap="openFoods">管理全部食材</button>

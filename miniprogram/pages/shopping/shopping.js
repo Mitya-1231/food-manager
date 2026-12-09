@@ -43,6 +43,7 @@ Page({
     stockInCategory: '',
     shoppingSubmitting: false,
     editingShoppingId: null,
+    showShoppingForm: false,
     stockInPending: false,
     favoritePending: false,
     stats: { usedCount: 0, discardedCount: 0, reasons: [] },
@@ -380,12 +381,18 @@ Page({
   editShopping(event) {
     const item = this.data.shopping.find(entry => entry.id === event.currentTarget.dataset.id)
     if (!item) return
-    this.setData({ editingShoppingId: item.id, shoppingName: item.name, shoppingQuantity: String(item.quantity), shoppingUnitIndex: Math.max(0, this.data.units.indexOf(item.unit)), shoppingCategory: item.category || '' })
+    this.setData({ showShoppingForm: true, editingShoppingId: item.id, shoppingName: item.name, shoppingQuantity: String(item.quantity), shoppingUnitIndex: Math.max(0, this.data.units.indexOf(item.unit)), shoppingCategory: item.category || '' })
+    wx.pageScrollTo({ scrollTop: 0, duration: 200 })
+  },
+
+  openShoppingForm() {
+    this.cancelShoppingEdit()
+    this.setData({ showShoppingForm: true })
     wx.pageScrollTo({ scrollTop: 0, duration: 200 })
   },
 
   cancelShoppingEdit() {
-    this.setData({ editingShoppingId: null, shoppingName: '', shoppingQuantity: '', shoppingCategory: '', shoppingUnitIndex: 0 })
+    this.setData({ showShoppingForm: false, editingShoppingId: null, shoppingName: '', shoppingQuantity: '', shoppingCategory: '', shoppingUnitIndex: 0 })
   },
 
   togglePurchased(event) {

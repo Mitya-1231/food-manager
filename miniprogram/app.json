@@ -1,5 +1,5 @@
 {
-  "pages": ["pages/index/index", "pages/foods/foods", "pages/recipes/recipes", "pages/shopping/shopping", "pages/statistics/statistics", "pages/recipe-detail/recipe-detail"],
+  "pages": ["pages/index/index", "pages/foods/foods", "pages/recipes/recipes", "pages/shopping/shopping", "pages/statistics/statistics", "pages/recipe-detail/recipe-detail", "pages/urgent/urgent"],
   "window": {"navigationBarTitleText": "食材管家"},
   "tabBar": {
     "custom": true,

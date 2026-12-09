@@ -1,1 +1,11 @@
 @import "../index/index.wxss";
+.page-heading { display:flex; justify-content:space-between; align-items:center; margin:16rpx 0 28rpx; }
+.page-title { font-size:42rpx; font-weight:700; color:#25392c; }
+.page-subtitle { margin-top:8rpx; color:#78877c; font-size:24rpx; }
+.add-button { margin:0; color:#fff; background:#3f8057; border-radius:40rpx; }
+.form-card { padding:8rpx 24rpx 24rpx; background:#fff; border-radius:20rpx; }
+.empty-card { padding:40rpx 24rpx; background:#fff; border-radius:20rpx; color:#78877c; text-align:center; }
+.shopping-name { font-size:32rpx; font-weight:700; }
+.shopping-quantity { float:right; color:#3f8057; font-size:27rpx; }
+.shopping-meta { color:#78877c; font-size:25rpx; margin:12rpx 0; }
+.food button { margin:8rpx 8rpx 0 0; }
