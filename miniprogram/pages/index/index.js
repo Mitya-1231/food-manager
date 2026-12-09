@@ -33,6 +33,8 @@ Page({
     foods: [],
     urgentFoods: [],
     urgentPreview: [],
+    expiredFoods: [],
+    expiredPreview: [],
     foodOverviewLoaded: false,
     shoppingOverviewLoaded: false,
     reminderOptions: [1, 2, 3, 5, 7, 14, 30],
@@ -91,6 +93,10 @@ Page({
     wx.navigateTo({ url: '/pages/urgent/urgent' })
   },
 
+  openExpired() {
+    wx.navigateTo({ url: '/pages/urgent/urgent?mode=expired' })
+  },
+
   onReminderChange(event) {
     const index = Number(event.detail.value)
     const days = this.data.reminderOptions[index]
@@ -144,7 +150,8 @@ Page({
             expiryStatus: getExpiryStatus(food.expiry_date, this.data.reminderOptions[this.data.reminderIndex])
           }))
           const urgentFoods = foods.filter(item => item.expiryStatus === '今天到期' || item.expiryStatus.includes('临期')).sort((a, b) => a.expiry_date.localeCompare(b.expiry_date))
-          this.setData({ foods, urgentFoods, urgentPreview: urgentFoods.slice(0, 4), foodOverviewLoaded: true }, () => this.applyFilters())
+          const expiredFoods = foods.filter(item => item.expiryStatus === '已过期').sort((a, b) => b.expiry_date.localeCompare(a.expiry_date))
+          this.setData({ foods, urgentFoods, urgentPreview: urgentFoods.slice(0, 4), expiredFoods, expiredPreview: expiredFoods.slice(0, 2), foodOverviewLoaded: true }, () => this.applyFilters())
         } else {
           this.setData({ foodOverviewLoaded: false }); wx.showToast({ title: '获取列表失败', icon: 'none' })
         }

@@ -109,7 +109,7 @@ Page({
           const foods = res.data.map((food) => ({
             ...food,
             expiryStatus: getExpiryStatus(food.expiry_date, this.reminderDays || 3)
-          }))
+          })).sort((a, b) => Number(b.expiryStatus === '已过期') - Number(a.expiryStatus === '已过期') || b.id - a.id)
           this.setData({ foods }, () => this.applyFilters())
         } else {
           wx.showToast({ title: '获取列表失败', icon: 'none' })
