@@ -10,3 +10,5 @@
 .food-status { color: #477754; background: #edf5e9; border-radius: 20rpx; padding: 6rpx 14rpx; font-size: 24rpx; }
 .food-meta { color: #718078; margin: 12rpx 0; font-size: 26rpx; }
 .food-card button { margin: 8rpx 8rpx 0 0; }
+.ingredient-photo { width: 100rpx; height: 100rpx; border-radius: 14rpx; float: left; margin: 0 18rpx 12rpx 0; }
+.food-card { overflow: hidden; }

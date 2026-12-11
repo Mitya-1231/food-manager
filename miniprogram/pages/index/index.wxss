@@ -98,3 +98,5 @@ button[type="primary"] {
 .home-actions { display: flex; gap: 14rpx; margin-top: 22rpx; }
 .home-action { flex: 1; min-width: 0; padding: 20rpx 12rpx; background: #f2f7f1; border-radius: 16rpx; }
 .action-title { font-size: 25rpx; font-weight: 600; color: #3c704b; }
+.home-recipe-photo { width: 100rpx; height: 100rpx; border-radius: 14rpx; flex-shrink: 0; }
+.home-recipe-info { flex: 1; min-width: 0; }

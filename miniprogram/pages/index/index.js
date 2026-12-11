@@ -1,4 +1,5 @@
 const baseUrl = 'http://127.0.0.1:8000'
+const { recipeImage } = require('../../utils/food-images')
 
 // 根据本机保存的提醒天数判断到期状态
 function getExpiryStatus(expiryDate, reminderDays) {
@@ -410,7 +411,7 @@ Page({
     wx.request({
       url: `${baseUrl}/recipes`, method: 'GET', timeout: 5000,
       success: (res) => {
-        if (res.statusCode === 200 && Array.isArray(res.data)) this.setData({ recipes: res.data, recipeOverviewLoaded: true }, () => this.changeHomeRecommendations())
+        if (res.statusCode === 200 && Array.isArray(res.data)) this.setData({ recipes: res.data.map(item => ({ ...item, image: recipeImage(item.name) })), recipeOverviewLoaded: true }, () => this.changeHomeRecommendations())
         else { this.setData({ recipeOverviewLoaded: false }); wx.showToast({ title: '获取菜谱失败', icon: 'none' }) }
       },
       fail: () => { this.setData({ recipeOverviewLoaded: false }); wx.showToast({ title: '无法连接后端', icon: 'none' }) }

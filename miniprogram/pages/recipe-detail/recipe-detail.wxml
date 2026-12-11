@@ -1,4 +1,5 @@
 <view wx:if="{{detail}}" class="food">
+  <image wx:if="{{detail.image}}" class="detail-photo" src="{{detail.image}}" mode="aspectFill" />
   <view class="recipe-row"><text class="recipe-name">{{detail.name}}</text><view class="favorite-hit" data-id="{{detail.id}}" bindtap="toggleFavorite"><image src="/assets/tab-icons/Star.png" class="favorite-icon {{detail.favorite ? 'favorite-on' : ''}}" mode="aspectFit" /></view></view>
   <view class="recipe-status {{detail.ready ? 'ready' : 'missing'}}">{{detail.ready ? '食材齐全' : '食材不足'}}</view>
   <view class="detail-section">主要食材</view>

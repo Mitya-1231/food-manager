@@ -106,6 +106,7 @@
 </view>
 
 <view class="food food-card" wx:for="{{filteredFoods}}" wx:key="id">
+  <image wx:if="{{item.image}}" class="ingredient-photo" src="{{item.image}}" mode="aspectFill" />
   <view class="food-row"><text class="food-name">{{item.name}}</text><text class="food-status">{{item.expiryStatus}}</text></view>
   <view class="food-meta">{{item.category}} · 剩余 {{item.quantity}} {{item.unit}}</view>
 

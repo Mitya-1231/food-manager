@@ -34,7 +34,7 @@
   <view class="home-card-heading"><view><view class="home-card-title">推荐菜谱</view><view class="home-card-subtitle">从你的菜谱中随机挑选</view></view><view class="home-link" bindtap="changeHomeRecommendations">换一换 ↻</view></view>
   <view wx:if="{{!recipeOverviewLoaded}}" class="home-empty">暂未获取菜谱，请检查后端连接。</view>
   <view wx:elif="{{recipes.length === 0}}" class="home-empty">还没有菜谱，去菜谱页添加吧。</view>
-  <view wx:for="{{homeRecommendations}}" wx:key="id" class="urgent-row" data-id="{{item.id}}" bindtap="openHomeRecipe"><view><view class="urgent-name">{{item.name}}</view><view class="urgent-meta">{{item.ready ? '主要食材齐全' : '部分食材不足'}}</view></view><view class="home-link">查看 ›</view></view>
+  <view wx:for="{{homeRecommendations}}" wx:key="id" class="urgent-row" data-id="{{item.id}}" bindtap="openHomeRecipe"><image wx:if="{{item.image}}" class="home-recipe-photo" src="{{item.image}}" mode="aspectFill" /><view class="home-recipe-info"><view class="urgent-name">{{item.name}}</view><view class="urgent-meta">{{item.ready ? '主要食材齐全' : '部分食材不足'}}</view></view><view class="home-link">查看 ›</view></view>
 </view>
 
 <view class="home-card">

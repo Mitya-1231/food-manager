@@ -1,4 +1,5 @@
 const baseUrl = 'http://127.0.0.1:8000'
+const { ingredientImage } = require('../../utils/food-images')
 
 // 使用首页设置的提醒天数
 function getExpiryStatus(expiryDate, reminderDays) {
@@ -108,6 +109,7 @@ Page({
         if (res.statusCode === 200) {
           const foods = res.data.map((food) => ({
             ...food,
+            image: ingredientImage(food.name),
             expiryStatus: getExpiryStatus(food.expiry_date, this.reminderDays || 3)
           })).sort((a, b) => Number(b.expiryStatus === '已过期') - Number(a.expiryStatus === '已过期') || b.id - a.id)
           this.setData({ foods }, () => this.applyFilters())
@@ -217,9 +219,8 @@ Page({
   
       wx.showModal({
         title: `${action} ${food.name}`,
-        content: `请输入数量，当前剩余 ${food.quantity} ${food.unit}`,
         editable: true,
-        placeholderText: '请输入数量',
+        placeholderText: `请输入数量（剩余 ${food.quantity} ${food.unit}）`,
         success: (result) => {
           if (!result.confirm) return
   

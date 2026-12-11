@@ -22,7 +22,7 @@ class Food(BaseModel):
     ]
     quantity: float = Field(gt=0, le=1000000, allow_inf_nan=False)
     unit: Literal[
-        "个", "袋", "盒", "瓶", "克", "千克", "毫升", "升", "份"
+        "个", "袋", "盒", "瓶", "克", "千克", "毫升", "升", "份", "根"
     ]
     expiry_date: date | None = None
 

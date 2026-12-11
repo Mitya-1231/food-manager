@@ -21,6 +21,7 @@
 </view>
 
 <view class="food recipe-card" wx:for="{{recipes}}" wx:key="id" wx:for-item="recipe">
+  <image wx:if="{{recipe.image}}" class="recipe-photo" src="{{recipe.image}}" mode="aspectFill" />
   <view class="recipe-row"><text class="recipe-name">{{recipe.name}}</text><view class="favorite-hit" data-id="{{recipe.id}}" bindtap="toggleFavorite"><image src="/assets/tab-icons/Star.png" class="favorite-icon {{recipe.favorite ? 'favorite-on' : ''}}" mode="aspectFit" /></view></view>
   <view class="recipe-status {{recipe.ready ? 'ready' : 'missing'}}">{{recipe.ready ? '食材齐全' : '食材不足'}}</view>
   <button size="mini" data-id="{{recipe.id}}" bindtap="editRecipe">编辑</button>

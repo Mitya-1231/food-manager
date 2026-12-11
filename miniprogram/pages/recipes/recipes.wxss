@@ -9,6 +9,8 @@
 .ready { color: #477754; background: #edf5e9; }
 .missing { color: #9b5a22; background: #fff1dd; }
 .recipe-card button { margin: 8rpx 8rpx 8rpx 0; }
+.recipe-photo { width: 132rpx; height: 132rpx; border-radius: 18rpx; float: left; margin: 0 20rpx 12rpx 0; }
+.recipe-card { overflow: hidden; }
 textarea { box-sizing: border-box; width: 100%; min-height: 150rpx; padding: 20rpx; margin: 18rpx 0; border: 1rpx solid #dce8dd; border-radius: 14rpx; background: #fff; }
 .favorite-hit { width: 76rpx; height: 76rpx; display: flex; align-items: center; justify-content: center; }
 .favorite-icon { width: 46rpx; height: 46rpx; filter: brightness(0) opacity(.32); }

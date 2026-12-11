@@ -1,4 +1,5 @@
 const baseUrl = 'http://127.0.0.1:8000'
+const { recipeImage } = require('../../utils/food-images')
 
 // 根据日期判断状态；目前临期范围暂定为 3 天
 function getExpiryStatus(expiryDate) {
@@ -397,7 +398,7 @@ Page({
     wx.request({
       url: `${baseUrl}/recipes`, method: 'GET', timeout: 5000,
       success: (res) => {
-        if (res.statusCode === 200) this.setData({ recipes: res.data, detail: res.data.find(item => item.id === this.data.detailId) || null })
+        if (res.statusCode === 200) { const recipes = res.data.map(item => ({ ...item, image: recipeImage(item.name) })); this.setData({ recipes, detail: recipes.find(item => item.id === this.data.detailId) || null }) }
         else wx.showToast({ title: '获取菜谱失败', icon: 'none' })
       },
       fail: () => wx.showToast({ title: '无法连接后端', icon: 'none' })
