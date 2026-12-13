@@ -3,6 +3,11 @@
 <view wx:if="{{showRecipeForm}}" class="food" id="recipe-form">
   <view>{{editingRecipeId === null ? '手动添加菜谱' : '编辑菜谱'}}</view>
   <input placeholder="菜名" maxlength="50" value="{{newRecipeName}}" data-field="newRecipeName" bindinput="recipeField" />
+  <view class="photo-help">菜谱照片（选填，JPG 或 PNG；较大图片会尝试压缩）</view>
+  <view wx:if="{{recipeImageData}}" class="photo-preview"><image src="{{recipeImageData}}" mode="aspectFit" /></view>
+  <button size="mini" disabled="{{recipePhotoLoading}}" bindtap="chooseRecipePhoto">{{recipeImageData ? '更换照片' : '选择照片'}}</button>
+  <button wx:if="{{recipeImageData}}" size="mini" bindtap="removeRecipePhoto">移除照片</button>
+  <view class="photo-help">照片完整显示，空余位置留白；保存菜谱后生效。</view>
   <input placeholder="主要食材名称" maxlength="50" value="{{recipeIngredientName}}" data-field="recipeIngredientName" bindinput="recipeField" />
   <input type="digit" placeholder="食材数量" value="{{recipeIngredientQuantity}}" data-field="recipeIngredientQuantity" bindinput="recipeField" />
   <picker range="{{units}}" value="{{recipeUnitIndex}}" bindchange="recipeUnitChange"><view>食材单位：{{units[recipeUnitIndex]}}（点击选择）</view></picker>
@@ -21,7 +26,7 @@
 </view>
 
 <view class="food recipe-card" wx:for="{{recipes}}" wx:key="id" wx:for-item="recipe">
-  <image wx:if="{{recipe.image}}" class="recipe-photo" src="{{recipe.image}}" mode="aspectFill" />
+  <image wx:if="{{recipe.image}}" class="recipe-photo" src="{{recipe.image}}" mode="{{recipe.image_data ? 'aspectFit' : 'aspectFill'}}" />
   <view class="recipe-row"><text class="recipe-name">{{recipe.name}}</text><view class="favorite-hit" data-id="{{recipe.id}}" bindtap="toggleFavorite"><image src="/assets/tab-icons/Star.png" class="favorite-icon {{recipe.favorite ? 'favorite-on' : ''}}" mode="aspectFit" /></view></view>
   <view class="recipe-status {{recipe.ready ? 'ready' : 'missing'}}">{{recipe.ready ? '食材齐全' : '食材不足'}}</view>
   <button size="mini" data-id="{{recipe.id}}" bindtap="editRecipe">编辑</button>

@@ -36,7 +36,7 @@ Page({
     recipes: [],
     addingMissing: false,
     newRecipeName: '', recipeIngredientName: '', recipeIngredientQuantity: '', recipeUnitIndex: 0, editingRecipeId: null, showRecipeForm: false,
-    recipeIngredients: [], recipeSeasonings: '', recipeSteps: '', recipeSaving: false,
+    recipeIngredients: [], recipeSeasonings: '', recipeSteps: '', recipeSaving: false, recipeImageData: '', recipePhotoLoading: false,
     shopping: [],
     shoppingName: '',
     shoppingQuantity: '',
@@ -309,8 +309,36 @@ Page({
     this.setData({ recipeIngredients: [...this.data.recipeIngredients, {name, quantity, unit: this.data.units[this.data.recipeUnitIndex]}], recipeIngredientName: '', recipeIngredientQuantity: '' })
   },
   removeRecipeIngredient(e) { this.setData({ recipeIngredients: this.data.recipeIngredients.filter((_, i) => i !== e.currentTarget.dataset.index) }) },
+  chooseRecipePhoto() {
+    if (this.data.recipePhotoLoading) return
+    wx.chooseMedia({ count: 1, mediaType: ['image'], sizeType: ['compressed'], sourceType: ['album', 'camera'], success: result => {
+      const file = result.tempFiles && result.tempFiles[0]
+      if (!file) return
+      this.setData({recipePhotoLoading: true})
+      const readPhoto = (path) => wx.getFileSystemManager().readFile({filePath: path, encoding: 'base64', success: data => {
+        const bytes = data.data
+        const mime = bytes.startsWith('/9j/') ? 'image/jpeg' : bytes.startsWith('iVBORw0KGgo') ? 'image/png' : ''
+        if (!mime) { wx.showToast({title: '请选择 JPG 或 PNG', icon: 'none'}); return }
+        this.setData({recipeImageData: `data:${mime};base64,${bytes}`})
+      }, fail: () => wx.showToast({title: '读取图片失败', icon: 'none'}), complete: () => this.setData({recipePhotoLoading: false})})
+      if (file.size <= 500 * 1024) { readPhoto(file.tempFilePath); return }
+      const qualities = [70, 45, 25]
+      const compress = (index) => {
+        if (index >= qualities.length) { this.setData({recipePhotoLoading: false}); wx.showToast({title: '图片仍过大，请换一张', icon: 'none'}); return }
+        wx.compressImage({src: file.tempFilePath, quality: qualities[index], success: result => {
+          wx.getFileSystemManager().getFileInfo({filePath: result.tempFilePath, success: info => {
+            if (info.size <= 500 * 1024) readPhoto(result.tempFilePath)
+            else compress(index + 1)
+          }, fail: () => { this.setData({recipePhotoLoading: false}); wx.showToast({title: '检查图片大小失败', icon: 'none'}) }})
+        }, fail: () => { this.setData({recipePhotoLoading: false}); wx.showToast({title: '压缩失败，请换一张', icon: 'none'}) }})
+      }
+      compress(0)
+    }})
+  },
+
+  removeRecipePhoto() { this.setData({recipeImageData: ''}) },
   saveRecipe() {
-    if (this.data.recipeSaving) return
+    if (this.data.recipeSaving || this.data.recipePhotoLoading) return
     const name = this.data.newRecipeName.trim()
     const steps = this.data.recipeSteps.split('\n').map(s => s.trim()).filter(Boolean)
     const seasonings = this.data.recipeSeasonings.split(/[,，、]/).map(s => s.trim()).filter(Boolean)
@@ -318,7 +346,7 @@ Page({
     this.setData({ recipeSaving: true })
     const editingId = this.data.editingRecipeId
     wx.request({ url: editingId === null ? `${baseUrl}/recipes` : `${baseUrl}/recipes/${editingId}`, method: editingId === null ? 'POST' : 'PUT', timeout: 5000,
-      data: { name, required: this.data.recipeIngredients, seasonings, steps },
+      data: { name, required: this.data.recipeIngredients, seasonings, steps, image_data: this.data.recipeImageData || null },
       success: res => { if (res.statusCode === 201 || res.statusCode === 200) { this.cancelRecipeEdit(); this.loadRecipes(); wx.showToast({title: '保存成功'}) } else wx.showToast({title: '保存失败，请检查内容', icon: 'none'}) },
       fail: () => wx.showToast({title: '连接失败，请刷新确认', icon: 'none'}),
       complete: () => this.setData({recipeSaving: false})
@@ -326,11 +354,11 @@ Page({
   },
 
   openRecipeForm() { this.cancelRecipeEdit(); this.setData({showRecipeForm: true}); wx.pageScrollTo({scrollTop: 0, duration: 200}) },
-  cancelRecipeEdit() { this.setData({showRecipeForm: false, editingRecipeId: null, newRecipeName: '', recipeIngredients: [], recipeIngredientName: '', recipeIngredientQuantity: '', recipeSeasonings: '', recipeSteps: ''}) },
+  cancelRecipeEdit() { this.setData({showRecipeForm: false, editingRecipeId: null, newRecipeName: '', recipeIngredients: [], recipeIngredientName: '', recipeIngredientQuantity: '', recipeSeasonings: '', recipeSteps: '', recipeImageData: ''}) },
   editRecipe(e) {
     const recipe = this.data.recipes.find(item => item.id === e.currentTarget.dataset.id)
     if (!recipe) return
-    this.setData({showRecipeForm: true, editingRecipeId: recipe.id, newRecipeName: recipe.name, recipeIngredients: recipe.required.map(item => ({...item})), recipeSeasonings: recipe.seasonings.join('，'), recipeSteps: recipe.steps.join('\n'), recipeIngredientName: '', recipeIngredientQuantity: ''})
+    this.setData({showRecipeForm: true, editingRecipeId: recipe.id, newRecipeName: recipe.name, recipeIngredients: recipe.required.map(item => ({...item})), recipeSeasonings: recipe.seasonings.join('，'), recipeSteps: recipe.steps.join('\n'), recipeIngredientName: '', recipeIngredientQuantity: '', recipeImageData: recipe.image_data || ''})
     wx.pageScrollTo({scrollTop: 0, duration: 200})
   },
   deleteRecipe(e) {
@@ -395,7 +423,7 @@ Page({
     wx.request({
       url: `${baseUrl}/recipes`, method: 'GET', timeout: 5000,
       success: (res) => {
-        if (res.statusCode === 200) this.setData({ recipes: res.data.map(item => ({ ...item, image: recipeImage(item.name) })) })
+        if (res.statusCode === 200) this.setData({ recipes: res.data.map(item => ({ ...item, image: item.image_data || recipeImage(item.name) })) })
         else wx.showToast({ title: '获取菜谱失败', icon: 'none' })
       },
       fail: () => wx.showToast({ title: '无法连接后端', icon: 'none' })

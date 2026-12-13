@@ -398,7 +398,7 @@ Page({
     wx.request({
       url: `${baseUrl}/recipes`, method: 'GET', timeout: 5000,
       success: (res) => {
-        if (res.statusCode === 200) { const recipes = res.data.map(item => ({ ...item, image: recipeImage(item.name) })); this.setData({ recipes, detail: recipes.find(item => item.id === this.data.detailId) || null }) }
+        if (res.statusCode === 200) { const recipes = res.data.map(item => ({ ...item, image: item.image_data || recipeImage(item.name) })); this.setData({ recipes, detail: recipes.find(item => item.id === this.data.detailId) || null }) }
         else wx.showToast({ title: '获取菜谱失败', icon: 'none' })
       },
       fail: () => wx.showToast({ title: '无法连接后端', icon: 'none' })

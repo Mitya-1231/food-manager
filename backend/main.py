@@ -321,6 +321,26 @@ class CustomRecipe(BaseModel):
     required: list[RecipeIngredient] = Field(min_length=1, max_length=30)
     seasonings: list[str] = Field(default_factory=list, max_length=30)
     steps: list[str] = Field(min_length=1, max_length=30)
+    image_data: str | None = Field(default=None, max_length=700000)
+
+    @field_validator('image_data')
+    @classmethod
+    def validate_image(cls, value):
+        if value is None:
+            return None
+        import base64
+        import binascii
+        allowed = {'data:image/jpeg;base64,': b'\xff\xd8\xff', 'data:image/png;base64,': b'\x89PNG\r\n\x1a\n'}
+        for prefix, signature in allowed.items():
+            if value.startswith(prefix):
+                try:
+                    raw = base64.b64decode(value[len(prefix):], validate=True)
+                except (ValueError, binascii.Error):
+                    raise ValueError('图片格式无效')
+                if len(raw) > 500 * 1024 or not raw.startswith(signature):
+                    raise ValueError('图片无效或超过500KB')
+                return value
+        raise ValueError('仅支持 JPEG 或 PNG 图片')
 
     @field_validator('name', mode='before')
     @classmethod

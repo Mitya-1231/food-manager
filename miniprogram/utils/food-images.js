@@ -1,6 +1,7 @@
 const recipeImages = {
   '番茄炒蛋': '/assets/food-photos/tomato-egg.jpg',
   '清炒小白菜': '/assets/food-photos/greens-new.jpg',
+  '炒青菜': '/assets/food-photos/stir-fried-greens.jpg',
   '蒸鸡蛋羹': '/assets/food-photos/steamed-egg.jpg',
   '青椒炒鸡蛋': '/assets/food-photos/pepper-egg.jpg',
   '胡萝卜炒鸡蛋': '/assets/food-photos/carrot-egg.jpg',
